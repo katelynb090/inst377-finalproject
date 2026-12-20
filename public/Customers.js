@@ -119,8 +119,8 @@ document.getElementById('predictionForm').addEventListener('submit', async (even
             datasets: [{
             label: 'Risk Score',
             data: [riskScore],
-            backgroundColor: '#60edbcff',
-            borderColor: '#333333',
+            backgroundColor: '#ffffffff',
+            borderColor: '#000000ff',
             borderWidth: 1
             }]
         },
@@ -129,6 +129,8 @@ document.getElementById('predictionForm').addEventListener('submit', async (even
           scales: {
               y: {
                 beginAtZero: true,
+                min: 0,
+                max: 6,
                 ticks: {
                     stepSize: 1
                 }
