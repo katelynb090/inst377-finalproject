@@ -1,25 +1,137 @@
 <html>
 
 <head>
-    <title>Our Customers!</title>
+    <title>Diabetes Risk Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script src="Customers.js" defer></script>
 </head>
 
 <body>
-    <h1>Our Customers!</h1>
-    <form onsubmit="createCustomer(); return false;">
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" required>
-        <br>
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" required>
-        <br>
-        <label for="state">State:</label>
-        <input type="text" id="state" maxlength="2" required>
-        <br>
-        <br>
-        <input type="submit" name="Add Customer">
-    </form>
+    <nav>
+        <a href="Customers.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Help.html">Help</a>
+    </nav>
+
+    <header>
+        <h1>Diabetes Risk Calculator</h1>
+        <p>Learn more about your potential diabetes risk.</p>
+    </header>
+
+    <main>
+
+        <form id="predictionForm">
+
+            <section class="form-section">
+                <h2>Sample User</h2>
+
+                <div class="form-group">
+                    <label for="sampleUser">Choose an existing sample:</label>
+                    <select id="sampleUser">
+                        <option value="">Select a sample user</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Personal Information</h2>
+
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" min="0" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bmi">BMI:</label>
+                    <input type="number" id="bmi" min="1" step="0.1" required>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Medical History</h2>
+
+                <div class="form-group">
+                    <label for="hypertension">Hypertension:</label>
+                    <select id="hypertension" required>
+                        <option value="">Select an answer</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="heartDisease">Heart Disease:</label>
+                    <select id="heartDisease" required>
+                        <option value="">Select an answer</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+            </section>
+
+            <section class="form-section">
+                <h2>Lifestyle and Health Information</h2>
+
+                <div class="form-group">
+                    <label for="smokingHistory">Smoking History:</label>
+                    <select id="smokingHistory" required>
+                        <option value="">Select smoking history</option>
+                        <option value="never">Never</option>
+                        <option value="No Info">No Information</option>
+                        <option value="current">Current</option>
+                        <option value="former">Former</option>
+                        <option value="ever">Ever</option>
+                        <option value="not current">Not Current</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hba1c">HbA1c Level:</label>
+                    <input type="number" id="hba1c" min="0" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="glucose">Blood Glucose Level:</label>
+                    <input type="number" id="glucose" min="0" required>
+                </div>
+
+            </section>
+
+            <button type="submit">Calculate My Risk</button>
+
+        </form>
+
+        <section id="results" class="hidden">
+            <h2>Your Results</h2>
+            <p id="riskResult"></p>
+            <canvas id="riskChart"></canvas>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Diabetes Risk Calculator | INST377 Final Project</p>
+        <p>This calculator is for educational purposes only
+            and is not a medical diagnosis.</p>
+        <p id="visitorLocation">Loading visitor location...</p>
+    </footer>
+
 </body>
 
 </html>
